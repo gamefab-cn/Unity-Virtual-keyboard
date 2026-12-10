@@ -47,6 +47,3 @@ keyboard.Submitted.AddListener(HandleSubmitted);
 
 项目自带词库通过 Inspector 的 **Lexicon** 字段绑定。两份补充词库按资源路径自动加载。修改词库时保留 UTF-8 编码，重新进入 Play 模式即可加载新内容。
 
-## 验证范围
-
-已在 Unity 编辑器验证六种布局切换、四种字母布局的补全与联想、选区替换和退格。移动端真机验证待完成。手写识别和 Sentis 推理仍处于评估阶段。
