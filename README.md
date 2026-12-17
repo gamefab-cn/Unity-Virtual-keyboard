@@ -6,7 +6,7 @@
 
 ## 运行演示
 
-1. 用 Unity **2022.3.62f3** 打开项目。
+1. 用 Unity **2022.3.62f3** 以上打开项目。
 2. 在 Project 面板中打开 [VirtualKeyboardDemo.unity](Assets/VirtualKeyboard/VirtualKeyboardDemo.unity)，点击 **Play**。
 3. 点击键盘按键输入，在候选栏点选结果，将其写入上方的便笺输入框。
 
