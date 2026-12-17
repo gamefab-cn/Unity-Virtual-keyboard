@@ -1,0 +1,11 @@
+{
+  "name": "BilingualKeyboard.Editor",
+  "references": [
+    "BilingualKeyboard",
+    "Unity.TextMeshPro",
+    "Unity.ugui"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

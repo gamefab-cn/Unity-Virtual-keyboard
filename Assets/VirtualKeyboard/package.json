@@ -1,0 +1,11 @@
+{
+  "name": "com.gamefab-cn.virtual-keyboard",
+  "version": "1.0.0",
+  "displayName": "Bilingual Virtual Keyboard",
+  "description": "An offline-capable uGUI keyboard with Chinese pinyin and English input.",
+  "unity": "2022.3",
+  "dependencies": {
+    "com.unity.textmeshpro": "3.0.7",
+    "com.unity.ugui": "1.0.0"
+  }
+}
