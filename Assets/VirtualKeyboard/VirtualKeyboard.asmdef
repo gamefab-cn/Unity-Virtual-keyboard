@@ -1,0 +1,7 @@
+{
+  "name": "BilingualKeyboard",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.ugui"
+  ]
+}

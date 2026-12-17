@@ -13,6 +13,7 @@ using UnityEngine.UI;
 public static class VirtualKeyboardBuilder
 {
     private const string Folder = "Assets/VirtualKeyboard/";
+    private const string PackageFolder = "Packages/com.gamefab-cn.virtual-keyboard/";
     public const string PrefabPath = Folder + "VirtualKeyboard.prefab";
     public const string ScenePath = Folder + "VirtualKeyboardDemo.unity";
     private static Sprite rounded;
@@ -29,6 +30,8 @@ public static class VirtualKeyboardBuilder
     [MenuItem("Tools/Virtual Keyboard/Create Prefab and Demo")]
     public static void Build()
     {
+        if (!AssetDatabase.IsValidFolder(Folder.TrimEnd('/')))
+            AssetDatabase.CreateFolder("Assets", "VirtualKeyboard");
         rounded = CreateRoundedSprite();
         latin = CreateDisplayFont();
         RectTransform root = Rect("VirtualKeyboard", null);
@@ -84,7 +87,7 @@ public static class VirtualKeyboardBuilder
 
         Graphic(Rect("HomeIndicator", root, 134, 329, 122, 5), KeyboardPalette.Ink, false);
         var serialized = new SerializedObject(keyboard);
-        serialized.FindProperty("lexicon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(Folder + "KeyboardLexicon.txt");
+        serialized.FindProperty("lexicon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(FindPackageAssetPath("KeyboardLexicon.txt"));
         if (latin != TMP_Settings.defaultFontAsset) serialized.FindProperty("bundledFont").objectReferenceValue = latin;
         serialized.FindProperty("compositionLabel").objectReferenceValue = composition;
         SetArray(serialized, "candidateLabels", candidateLabels);
@@ -289,10 +292,10 @@ public static class VirtualKeyboardBuilder
 
     private static TMP_FontAsset CreateDisplayFont()
     {
-        const string path = Folder + "NotoSansCJK-Regular SDF.asset";
+        string path = FindPackageAssetPath("NotoSansCJK-Regular SDF.asset");
         var saved = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path);
         if (saved != null) return saved;
-        var source = AssetDatabase.LoadAssetAtPath<Font>(Folder + "NotoSansCJKsc-Regular.otf");
+        var source = AssetDatabase.LoadAssetAtPath<Font>(FindPackageAssetPath("NotoSansCJKsc-Regular.otf"));
         if (source == null) return TMP_Settings.defaultFontAsset;
         var asset = TMP_FontAsset.CreateFontAsset(source, 48, 6,
             UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 1024, 1024,
@@ -305,6 +308,12 @@ public static class VirtualKeyboardBuilder
         asset.TryAddCharacters("全键盘九宫格数字中符号返回数字输入常用标点与特殊字符空格完成换行分词拼音你好新建便笺记录一些新的点子今天的想法预览⌫⇧");
         EditorUtility.SetDirty(asset);
         return asset;
+    }
+
+    private static string FindPackageAssetPath(string assetName)
+    {
+        string packagePath = PackageFolder + assetName;
+        return AssetDatabase.LoadMainAssetAtPath(packagePath) != null ? packagePath : Folder + assetName;
     }
 
     private static void BuildDemo()

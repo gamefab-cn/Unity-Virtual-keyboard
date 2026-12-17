@@ -47,3 +47,25 @@ keyboard.Submitted.AddListener(HandleSubmitted);
 
 项目自带词库通过 Inspector 的 **Lexicon** 字段绑定。两份补充词库按资源路径自动加载。修改词库时保留 UTF-8 编码，重新进入 Play 模式即可加载新内容。
 
+## 通过 Unity Package Manager 安装
+
+本项目也可作为 UPM Git 包安装。在 Unity 的 **Package Manager** 中选择 **Add package from git URL...**，输入：
+
+```text
+https://github.com/gamefab-cn/Unity-Virtual-keyboard.git?path=Assets/VirtualKeyboard#v1.0.0
+```
+
+也可以在项目的 `Packages/manifest.json` 中添加：
+
+```json
+"com.gamefab-cn.virtual-keyboard": "https://github.com/gamefab-cn/Unity-Virtual-keyboard.git?path=Assets/VirtualKeyboard#v1.0.0"
+```
+
+安装后，从 `Packages/Bilingual Virtual Keyboard/VirtualKeyboard.prefab` 将键盘拖入场景中的 Canvas，并按上文绑定 `TMP_InputField`。包要求 Unity 2022.3 或更高版本，并依赖 TextMesh Pro 和 uGUI。
+
+## 发布新版本
+
+1. 将 `Assets/VirtualKeyboard/package.json` 中的 `version` 更新为新的 SemVer 版本，例如 `1.0.1`。
+2. 提交并推送更改后，为该提交创建并推送对应的版本标签，例如 `v1.0.1`。
+3. GitHub Actions 会验证标签和包版本一致，并自动创建带生成说明的 GitHub Release。之后用户可在 Git URL 末尾使用 `#v1.0.1` 安装该版本。
+
